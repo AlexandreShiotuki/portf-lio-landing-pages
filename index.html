@@ -1,303 +1,678 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="./images/logo.png" type="image/x-icon">
-    <title>Desenvolvimento de Sites Profissionais | Alexandre Shiotuki</title>
-    
-    <meta name="description" content="Criação de sites de alta performance, Landing Pages e presença digital. Desenvolvedor da UNESP com experiência internacional. Aumente suas vendas hoje.">
-    
-    <meta property="og:title" content="Sites que Vendem | Alexandre Shiotuki">
-    <meta property="og:description" content="Pare de perder vendas. Tenha um site profissional com qualidade internacional.">
-    <meta property="og:type" content="website">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com" blocking="render"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',
-                            primary: '#2563eb', // Azul confiável
-                            accent: '#10b981',  // Verde Sucesso/Zap
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Alexandre Shiotuki — estudante de Ciência da Computação na UNESP e desenvolvedor web. Sites e aplicações com foco em clareza, desempenho e experiência.">
+  <meta name="author" content="Alexandre Shiotuki">
+  <meta name="robots" content="index, follow">
+
+  <title>Alexandre Shiotuki — Desenvolvimento Web</title>
+  <link rel="canonical" href="https://alexandreshiotuki.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alexandre Shiotuki">
+  <meta property="og:title" content="Alexandre Shiotuki — Desenvolvimento Web">
+  <meta property="og:description" content="Sites e aplicações desenvolvidos com clareza, cuidado técnico e atenção à experiência de quem usa.">
+  <meta property="og:url" content="https://alexandreshiotuki.github.io/portfolio/">
+  <meta property="og:image" content="https://alexandreshiotuki.github.io/portfolio/assets/share-card.png">
+  <meta property="og:image:secure_url" content="https://alexandreshiotuki.github.io/portfolio/assets/share-card.png">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AS — Alexandre Shiotuki, desenvolvedor web">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alexandre Shiotuki — Desenvolvimento Web">
+  <meta name="twitter:description" content="Sites e aplicações desenvolvidos com clareza, cuidado técnico e atenção à experiência de quem usa.">
+  <meta name="twitter:image" content="https://alexandreshiotuki.github.io/portfolio/assets/share-card.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --bg: #0b1019;
+      --bg-raised: #101824;
+      --surface: #141e2b;
+      --surface-hover: #182536;
+      --line: rgba(173, 193, 219, .14);
+      --line-strong: rgba(173, 193, 219, .23);
+      --text: #edf3fb;
+      --muted: #a0aec0;
+      --subtle: #718096;
+      --blue: #75aaff;
+      --blue-bright: #91bcff;
+      --green: #86d7b3;
+      --font-body: 'DM Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Space Grotesk', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+      --container: 1160px;
+      --header-height: 76px;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 105px; background: var(--bg); }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 4px; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { background: rgba(117, 170, 255, .32); color: #fff; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 1000; top: 12px; left: 12px; padding: 10px 14px; transform: translateY(-160%); border-radius: 8px; background: var(--blue); color: #08111d; font-weight: 700; transition: transform .2s ease; }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* Navegação */
+    .header { position: fixed; z-index: 100; inset: 0 0 auto; height: var(--header-height); border-bottom: 1px solid transparent; background: rgba(11, 16, 25, .78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: transform .42s var(--ease), background .25s ease, border-color .25s ease; }
+    .header.is-scrolled { border-color: var(--line); background: rgba(11, 16, 25, .94); }
+    .header.is-hidden { transform: translateY(-110%); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(117, 170, 255, .48); border-radius: 11px; background: linear-gradient(145deg, rgba(117, 170, 255, .16), rgba(117, 170, 255, .035)); color: var(--blue-bright); font: 700 14px/1 var(--font-display); letter-spacing: -.08em; transition: transform .3s var(--ease), border-color .3s ease, background .3s ease; }
+    .brand:hover .brand-mark { transform: rotate(-7deg) translateY(-2px); border-color: var(--blue); background: rgba(117, 170, 255, .2); }
+    .brand-name { font: 600 15px/1.1 var(--font-display); letter-spacing: -.035em; white-space: nowrap; }
+    .brand-name span { color: var(--muted); font-weight: 400; }
+    .desktop-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; margin-right: 36px; }
+    .nav-link { position: relative; padding: 9px 0; color: #b4c0d0; font-size: 13px; font-weight: 600; transition: color .2s ease; }
+    .nav-link::after { position: absolute; right: 0; bottom: 2px; left: 0; height: 1px; background: var(--blue); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
+    .nav-link:hover, .nav-link.is-active { color: var(--text); }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+    .header-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--text); font-size: 12px; font-weight: 700; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+    .header-cta:hover { transform: translateY(-2px); border-color: rgba(117, 170, 255, .7); background: rgba(117, 170, 255, .1); }
+    .header-cta svg { width: 14px; height: 14px; color: var(--blue); }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--text); background: transparent; }
+    .menu-toggle svg { width: 19px; height: 19px; }
+    .mobile-nav { display: none; }
+    .scroll-progress { position: fixed; z-index: 110; top: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #5d95ed, #9bc3ff); pointer-events: none; }
+
+    /* Elementos compartilhados */
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--blue); font: 600 11px/1.2 var(--font-display); letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 24px; height: 1px; background: currentColor; content: ''; }
+    .section { padding: 112px 0; }
+    .section-heading { max-width: 690px; margin-bottom: 48px; }
+    .section-heading .eyebrow { margin-bottom: 18px; }
+    .section-title { margin: 0; font: 600 clamp(32px, 4vw, 48px)/1.12 var(--font-display); letter-spacing: -.055em; }
+    .section-intro { max-width: 570px; margin-top: 17px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--blue-bright); font-size: 13px; font-weight: 700; transition: gap .25s var(--ease), color .2s ease; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+    .text-link:hover { gap: 14px; color: #fff; }
+    .text-link:hover svg { transform: translate(2px, -2px); }
+    .button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-height: 52px; padding: 0 20px; overflow: hidden; border: 1px solid transparent; border-radius: 9px; font-size: 13px; font-weight: 700; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s ease, border-color .25s ease, background .25s ease, color .25s ease; }
+    .button::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.2) 48%, transparent 75%); content: ''; transform: translateX(-130%); transition: transform .6s var(--ease); }
+    .button:hover::before { transform: translateX(130%); }
+    .button:hover { transform: translateY(-3px); }
+    .button svg { width: 16px; height: 16px; }
+    .button-primary { background: var(--blue); color: #091321; box-shadow: 0 8px 26px rgba(81, 139, 226, .18); }
+    .button-primary:hover { background: #91bcff; box-shadow: 0 12px 32px rgba(81, 139, 226, .28); }
+    .button-secondary { border-color: var(--line-strong); background: rgba(255,255,255,.025); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(117, 170, 255, .65); background: rgba(117, 170, 255, .08); }
+
+    /* Abertura */
+    .hero { position: relative; display: flex; min-height: min(840px, 100svh); align-items: center; overflow: hidden; padding: calc(var(--header-height) + 82px) 0 78px; border-bottom: 1px solid var(--line); }
+    .hero::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(148, 172, 204, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 172, 204, .045) 1px, transparent 1px); background-size: 76px 76px; content: ''; mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 88%); pointer-events: none; }
+    .hero::after { position: absolute; top: 8%; right: -15%; width: 650px; height: 650px; border: 1px solid rgba(117, 170, 255, .09); border-radius: 50%; box-shadow: 0 0 0 70px rgba(117, 170, 255, .018), 0 0 0 150px rgba(117, 170, 255, .012); content: ''; pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); align-items: center; gap: 70px; }
+    .hero-copy { max-width: 680px; }
+    .hero-copy .eyebrow { margin-bottom: 26px; }
+    .hero h1 { margin: 0; font: 600 clamp(46px, 6.2vw, 76px)/1.04 var(--font-display); letter-spacing: -.07em; }
+    .hero h1 .accent { color: var(--blue-bright); }
+    .hero-description { max-width: 540px; margin: 27px 0 0; color: #a7b4c5; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-footnote { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 48px; color: var(--subtle); font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+    .hero-footnote span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-footnote span + span::before { width: 3px; height: 3px; margin-right: 10px; border-radius: 50%; background: #526278; content: ''; }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(134, 215, 179, .1); }
+
+    .hero-visual { position: relative; min-height: 430px; display: grid; place-items: center; }
+    .visual-grid { position: absolute; inset: 5% 0; border: 1px solid rgba(148, 172, 204, .1); border-radius: 24px; background: linear-gradient(145deg, rgba(25, 39, 57, .66), rgba(12, 19, 29, .25)); transform: rotate(4deg); }
+    .visual-grid::before, .visual-grid::after { position: absolute; content: ''; }
+    .visual-grid::before { inset: 20px; border: 1px dashed rgba(148, 172, 204, .12); border-radius: 15px; }
+    .visual-grid::after { top: 50%; left: 0; width: 100%; height: 1px; background: rgba(148, 172, 204, .08); }
+    .visual-core { position: relative; z-index: 1; display: flex; width: min(78%, 345px); aspect-ratio: 1 / 1; flex-direction: column; justify-content: space-between; padding: 27px; border: 1px solid rgba(155, 190, 237, .3); border-radius: 22px; background: linear-gradient(145deg, rgba(22, 35, 52, .97), rgba(12, 20, 31, .98)); box-shadow: 0 30px 90px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05); transform: rotate(-4deg); }
+    .visual-topline, .visual-bottomline { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #8292a8; font: 600 9px/1.4 var(--font-display); letter-spacing: .16em; text-transform: uppercase; }
+    .visual-topline .mini-mark { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(117, 170, 255, .35); border-radius: 7px; color: var(--blue); letter-spacing: -.08em; }
+    .visual-monogram { align-self: center; color: #e8eef7; font: 600 clamp(98px, 13vw, 150px)/.85 var(--font-display); letter-spacing: -.13em; text-shadow: 0 10px 55px rgba(117, 170, 255, .2); }
+    .visual-monogram span { color: var(--blue); }
+    .visual-bottomline { padding-top: 14px; border-top: 1px solid var(--line); letter-spacing: .12em; }
+    .visual-bottomline strong { color: #c7d7ec; font-weight: 600; }
+    .float-note { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(15, 24, 36, .94); box-shadow: 0 16px 40px rgba(0,0,0,.28); color: #cbd6e4; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(10px); }
+    .float-note svg { width: 16px; height: 16px; color: var(--blue); }
+    .float-note.note-top { top: 11%; right: -1%; animation: float 6s ease-in-out infinite; }
+    .float-note.note-bottom { bottom: 10%; left: -2%; animation: float 7s ease-in-out -2s infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Sobre */
+    .about { background: var(--bg-raised); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; align-items: start; }
+    .about-label { position: sticky; top: 130px; }
+    .about-label .section-title { max-width: 360px; }
+    .about-content { padding-top: 7px; }
+    .about-lead { margin: 0 0 20px; color: #dce5f0; font: 500 clamp(20px, 2.2vw, 25px)/1.55 var(--font-display); letter-spacing: -.035em; }
+    .about-content p:not(.about-lead) { margin: 0 0 17px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+    .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 36px; border-top: 1px solid var(--line); }
+    .fact { display: flex; align-items: flex-start; gap: 13px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .fact-number { color: var(--blue); font: 600 11px/1.5 var(--font-display); }
+    .fact-copy strong { display: block; color: #e2eaf4; font-size: 12px; font-weight: 700; }
+    .fact-copy span { display: block; margin-top: 3px; color: var(--subtle); font-size: 11px; }
+
+    /* Projetos */
+    .projects { background: var(--bg); }
+    .projects-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .projects-heading .section-heading { margin-bottom: 0; }
+    .projects-heading > p { max-width: 260px; margin: 0 0 5px; color: var(--subtle); font-size: 12px; line-height: 1.8; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 54px; }
+    .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #101824; transition: transform .35s var(--ease), border-color .3s ease, box-shadow .3s ease; }
+    .project-card:hover { transform: translateY(-7px); border-color: rgba(117, 170, 255, .42); box-shadow: 0 24px 55px rgba(0,0,0,.22); }
+    .project-visual { position: relative; min-height: 290px; overflow: hidden; padding: 25px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 85% 0%, rgba(66, 117, 190, .18), transparent 40%), #0c1420; }
+    .project-visual::after { position: absolute; right: -70px; bottom: -130px; width: 260px; height: 260px; border: 1px solid rgba(117,170,255,.12); border-radius: 50%; box-shadow: 0 0 0 34px rgba(117,170,255,.025), 0 0 0 70px rgba(117,170,255,.018); content: ''; pointer-events: none; }
+    .visual-label { position: absolute; z-index: 2; top: 18px; left: 20px; display: inline-flex; align-items: center; gap: 8px; color: #9cacc1; font: 600 9px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+    .visual-label::before { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); content: ''; }
+    .browser { position: relative; z-index: 1; width: min(100%, 440px); margin: 30px auto 0; overflow: hidden; border: 1px solid rgba(180, 202, 230, .2); border-radius: 9px; background: #101c2a; box-shadow: 0 20px 45px rgba(0,0,0,.35); transform: perspective(900px) rotateX(2deg); transition: transform .5s var(--ease); }
+    .project-card:hover .browser { transform: perspective(900px) rotateX(0) translateY(-3px); }
+    .browser-bar { display: flex; align-items: center; gap: 5px; height: 23px; padding: 0 10px; border-bottom: 1px solid rgba(180,202,230,.12); background: #172536; }
+    .browser-bar i { width: 5px; height: 5px; border-radius: 50%; background: #52657b; }
+    .browser-address { width: 38%; height: 7px; margin: 0 auto; border-radius: 5px; background: rgba(160,180,204,.1); }
+
+    /* Prévia CSS: CXPro */
+    .cx-screen { display: grid; min-height: 190px; grid-template-columns: 66px 1fr; }
+    .cx-sidebar { padding: 14px 10px; border-right: 1px solid rgba(180,202,230,.1); background: #111f30; }
+    .cx-logo { width: 28px; height: 7px; margin: 2px 0 19px; border-radius: 2px; background: #79aaff; }
+    .cx-side-line { height: 5px; margin: 11px 0; border-radius: 3px; background: rgba(166,189,218,.18); }
+    .cx-side-line.active { background: rgba(117,170,255,.7); }
+    .cx-main { padding: 14px 15px; }
+    .cx-heading { width: 35%; height: 9px; margin-bottom: 6px; border-radius: 3px; background: #d6e2f1; }
+    .cx-subheading { width: 53%; height: 5px; margin-bottom: 14px; border-radius: 3px; background: rgba(160,180,204,.3); }
+    .cx-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .cx-metric { padding: 8px 7px; border: 1px solid rgba(180,202,230,.12); border-radius: 5px; background: rgba(255,255,255,.025); }
+    .cx-metric span { display: block; width: 65%; height: 4px; border-radius: 3px; background: rgba(160,180,204,.35); }
+    .cx-metric b { display: block; margin-top: 7px; color: #dce8f8; font: 600 12px/1 var(--font-display); }
+    .cx-chart { display: flex; height: 45px; align-items: end; gap: 5px; margin-top: 12px; padding: 0 3px; border-bottom: 1px solid rgba(180,202,230,.12); }
+    .cx-chart i { flex: 1; border-radius: 2px 2px 0 0; background: linear-gradient(to top, rgba(77,133,218,.25), #75aaff); }
+    .cx-chart i:nth-child(1) { height: 28%; }.cx-chart i:nth-child(2) { height: 43%; }.cx-chart i:nth-child(3) { height: 36%; }.cx-chart i:nth-child(4) { height: 58%; }.cx-chart i:nth-child(5) { height: 48%; }.cx-chart i:nth-child(6) { height: 77%; }.cx-chart i:nth-child(7) { height: 64%; }.cx-chart i:nth-child(8) { height: 94%; }
+
+    /* Prévia CSS: Athena */
+    .athena-visual { background: radial-gradient(circle at 15% 100%, rgba(107, 83, 188, .17), transparent 42%), #10111d; }
+    .athena-visual .visual-label::before { background: #b39aff; }
+    .athena-screen { display: grid; min-height: 190px; grid-template-columns: 58px 1fr; }
+    .athena-sidebar { padding: 13px 8px; border-right: 1px solid rgba(194,181,255,.12); background: #171827; }
+    .athena-symbol { width: 18px; height: 18px; margin: 0 auto 18px; border: 1px solid rgba(179,154,255,.55); border-radius: 6px; background: rgba(179,154,255,.12); }
+    .athena-side-dot { width: 21px; height: 5px; margin: 12px auto; border-radius: 3px; background: rgba(191,187,220,.19); }
+    .athena-side-dot.active { background: #a995ef; }
+    .athena-main { padding: 14px; }
+    .athena-welcome { display: flex; align-items: center; justify-content: space-between; }
+    .athena-welcome span { width: 41%; height: 8px; border-radius: 3px; background: #e2def3; }
+    .athena-welcome i { width: 18px; height: 18px; border-radius: 50%; background: rgba(179,154,255,.3); }
+    .athena-banner { display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border: 1px solid rgba(179,154,255,.2); border-radius: 6px; background: linear-gradient(100deg, rgba(100,78,159,.35), rgba(44,42,72,.35)); }
+    .athena-banner div { width: 54%; }
+    .athena-banner b { display: block; width: 90%; height: 7px; border-radius: 3px; background: #e2def3; }
+    .athena-banner span { display: block; width: 66%; height: 4px; margin-top: 7px; border-radius: 3px; background: rgba(213,205,240,.4); }
+    .athena-orbit { width: 34px; height: 34px; border: 1px solid rgba(193,176,255,.55); border-radius: 50%; box-shadow: inset 0 0 0 6px rgba(179,154,255,.08), 0 0 18px rgba(179,154,255,.14); }
+    .athena-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 10px; }
+    .athena-card { min-height: 48px; padding: 9px; border: 1px solid rgba(194,181,255,.12); border-radius: 5px; background: rgba(255,255,255,.025); }
+    .athena-card i { display: block; width: 19px; height: 5px; border-radius: 3px; background: #a995ef; }
+    .athena-card span { display: block; width: 68%; height: 4px; margin-top: 9px; border-radius: 3px; background: rgba(191,187,220,.27); }
+
+    .project-body { padding: 25px 26px 24px; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .project-type { color: var(--blue); font: 600 10px/1.3 var(--font-display); letter-spacing: .13em; text-transform: uppercase; }
+    .project-status { display: inline-flex; align-items: center; gap: 6px; color: #9db7aa; font-size: 10px; font-weight: 600; }
+    .project-status::before { width: 5px; height: 5px; border-radius: 50%; background: var(--green); content: ''; }
+    .project-title { margin: 0; font: 600 23px/1.2 var(--font-display); letter-spacing: -.04em; }
+    .project-description { min-height: 76px; margin: 11px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .project-index { color: #63748a; font: 600 10px/1 var(--font-display); letter-spacing: .12em; }
+
+    /* Serviços */
+    .services { background: #0e1520; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .service-card { position: relative; min-height: 260px; padding: 27px 25px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(24,36,52,.68), rgba(14,22,33,.7)); transition: transform .3s var(--ease), border-color .3s ease, background .3s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(117,170,255,.4); background: linear-gradient(145deg, rgba(29,45,66,.78), rgba(14,22,33,.8)); }
+    .service-number { color: #71839a; font: 600 10px/1 var(--font-display); letter-spacing: .15em; }
+    .service-icon { display: grid; width: 43px; height: 43px; margin: 27px 0 20px; place-items: center; border: 1px solid rgba(117,170,255,.25); border-radius: 10px; background: rgba(117,170,255,.08); color: var(--blue); }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service-card h3 { margin: 0 0 10px; font: 600 18px/1.25 var(--font-display); letter-spacing: -.025em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .service-card::after { position: absolute; right: -48px; bottom: -65px; width: 140px; height: 140px; border: 1px solid rgba(117,170,255,.09); border-radius: 50%; content: ''; transition: transform .4s var(--ease); }
+    .service-card:hover::after { transform: scale(1.18); }
+
+    /* Contato */
+    .contact { position: relative; overflow: hidden; padding: 105px 0; background: #111d2c; }
+    .contact::before { position: absolute; top: -210px; right: -150px; width: 580px; height: 580px; border: 1px solid rgba(117,170,255,.14); border-radius: 50%; box-shadow: 0 0 0 65px rgba(117,170,255,.025), 0 0 0 130px rgba(117,170,255,.018); content: ''; }
+    .contact-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 45px; }
+    .contact-copy { max-width: 690px; }
+    .contact-copy .eyebrow { margin-bottom: 18px; }
+    .contact h2 { margin: 0; font: 600 clamp(34px, 4.6vw, 54px)/1.1 var(--font-display); letter-spacing: -.06em; }
+    .contact h2 span { color: var(--blue-bright); }
+    .contact p { max-width: 560px; margin: 18px 0 0; color: #aab8c9; font-size: 14px; line-height: 1.85; }
+    .contact-action { flex: 0 0 auto; }
+
+    /* Rodapé */
+    .footer { padding: 39px 0 25px; border-top: 1px solid var(--line); background: #080d14; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 33px; }
+    .footer-brand { display: flex; align-items: center; gap: 17px; }
+    .footer-monogram { color: #dce7f5; font: 600 42px/.9 var(--font-display); letter-spacing: -.12em; }
+    .footer-monogram span { color: var(--blue); }
+    .footer-caption { color: var(--subtle); font-size: 11px; line-height: 1.7; }
+    .footer-caption strong { display: block; color: #cbd6e4; font-size: 12px; font-weight: 600; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 23px; color: #9baabd; font-size: 11px; font-weight: 600; }
+    .footer-links a { transition: color .2s ease; }
+    .footer-links a:hover { color: var(--blue-bright); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 19px; border-top: 1px solid var(--line); color: #68788d; font-size: 10px; }
+    .back-top { display: inline-flex; align-items: center; gap: 8px; color: #9eb0c5; font-size: 10px; font-weight: 700; transition: color .2s ease; }
+    .back-top:hover { color: var(--blue-bright); }
+    .back-top svg { width: 14px; height: 14px; }
+    .whatsapp-float { position: fixed; z-index: 80; right: 24px; bottom: 24px; display: grid; width: 53px; height: 53px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: #1b9c69; color: #fff; box-shadow: 0 8px 25px rgba(0,0,0,.28); transition: transform .25s var(--ease), background .2s ease, box-shadow .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); background: #22b77d; box-shadow: 0 12px 30px rgba(27,156,105,.25); }
+    .whatsapp-float svg { width: 23px; height: 23px; }
+    .whatsapp-float span { position: absolute; right: calc(100% + 12px); padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: #121c29; color: #e7eef7; font-size: 10px; font-weight: 700; white-space: nowrap; opacity: 0; transform: translateX(5px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .whatsapp-float:hover span { opacity: 1; transform: translateX(0); }
+
+    /* Entrada progressiva */
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .js .reveal-delay-1 { transition-delay: .08s; }
+    .js .reveal-delay-2 { transition-delay: .16s; }
+    .js .reveal-delay-3 { transition-delay: .24s; }
+
+    @media (max-width: 980px) {
+      :root { --header-height: 70px; }
+      .desktop-nav { gap: 23px; margin-right: 23px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(290px, .95fr); gap: 35px; }
+      .hero-visual { min-height: 370px; }
+      .visual-core { width: min(82%, 310px); padding: 23px; }
+      .about-grid { gap: 55px; }
+      .project-visual { min-height: 260px; padding-inline: 18px; }
+      .project-body { padding-inline: 21px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--container), calc(100% - 38px)); }
+      .desktop-nav, .header-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .mobile-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: block; padding: 0 19px; border-bottom: 1px solid var(--line); background: rgba(11,16,25,.98); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease, visibility .22s; }
+      .mobile-nav.is-open { padding-top: 10px; padding-bottom: 18px; opacity: 1; visibility: visible; transform: translateY(0); }
+      .mobile-nav a { display: flex; align-items: center; justify-content: space-between; padding: 13px 2px; border-bottom: 1px solid rgba(173,193,219,.09); color: #d5dfeb; font-size: 14px; font-weight: 600; }
+      .mobile-nav a:last-child { margin-top: 12px; padding: 13px 15px; border: 1px solid rgba(117,170,255,.32); border-radius: 8px; background: rgba(117,170,255,.1); color: var(--blue-bright); }
+      .mobile-nav a svg { width: 15px; height: 15px; color: var(--blue); }
+      .section { padding: 85px 0; }
+      .hero { min-height: auto; padding: calc(var(--header-height) + 76px) 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-copy { max-width: 640px; }
+      .hero h1 { max-width: 650px; font-size: clamp(48px, 10vw, 68px); }
+      .hero-description { max-width: 590px; }
+      .hero-footnote { margin-top: 33px; }
+      .hero-visual { min-height: 360px; }
+      .visual-core { width: min(70%, 305px); }
+      .float-note.note-top { right: 5%; }
+      .float-note.note-bottom { left: 5%; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-label { position: static; }
+      .about-label .section-title { max-width: 550px; }
+      .about-content { max-width: 680px; }
+      .projects-heading { display: block; }
+      .projects-heading > p { max-width: 500px; margin-top: 20px; }
+      .project-grid { gap: 16px; margin-top: 38px; }
+      .project-visual { min-height: 225px; padding: 15px; }
+      .browser { margin-top: 28px; }
+      .project-description { min-height: 104px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; padding: 23px; }
+      .service-icon { margin: 20px 0 16px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; gap: 30px; }
+      .contact { padding: 83px 0; }
+      .footer-main { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 540px) {
+      .container { width: calc(100% - 34px); }
+      .brand-name { font-size: 14px; }
+      .hero { padding-top: calc(var(--header-height) + 61px); }
+      .hero-copy .eyebrow { margin-bottom: 20px; font-size: 9px; }
+      .hero h1 { font-size: clamp(43px, 12vw, 58px); }
+      .hero-description { margin-top: 20px; font-size: 14px; }
+      .hero-actions { align-items: stretch; flex-direction: column; margin-top: 27px; }
+      .button { width: 100%; }
+      .hero-footnote { align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 28px; }
+      .hero-footnote span + span::before { display: none; }
+      .hero-visual { min-height: 315px; margin-top: -4px; }
+      .visual-core { width: 72%; padding: 18px; border-radius: 17px; }
+      .visual-monogram { font-size: 108px; }
+      .visual-grid { inset: 7% 1%; }
+      .float-note { padding: 10px 11px; font-size: 8px; }
+      .float-note.note-top { top: 7%; right: 0; }
+      .float-note.note-bottom { bottom: 6%; left: 0; }
+      .section { padding: 72px 0; }
+      .section-heading { margin-bottom: 33px; }
+      .section-title { font-size: 35px; }
+      .section-intro { font-size: 13px; }
+      .about-facts { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-visual { min-height: 240px; padding-inline: 17px; }
+      .project-description { min-height: 0; }
+      .project-body { padding: 22px 20px; }
+      .project-title { font-size: 21px; }
+      .contact h2 { font-size: 39px; }
+      .footer-links { gap: 15px; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 49px; height: 49px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body class="font-sans text-slate-700 bg-slate-50 antialiased">
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Header com navegação responsiva -->
-    <header class="fixed w-full bg-white/90 backdrop-blur-sm border-b border-slate-200 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-brand-dark tracking-tight">
-                Alexandre<span class="text-brand-primary">Shiotuki</span>
-            </div>
-            
-            <!-- Menu Desktop -->
-            <nav class="hidden md:flex gap-6 text-sm font-semibold text-slate-600">
-                <a href="#sobre" class="hover:text-brand-primary transition-colors">Sobre</a>
-                <a href="#portfolio" class="hover:text-brand-primary transition-colors">Portfólio</a>
-                <a href="#servicos" class="hover:text-brand-primary transition-colors">Serviços</a>
-            </nav>
-            
-            <div class="hidden md:block">
-                <a href="https://wa.me/5514998321498?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20negociar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20para%20meu%20neg%C3%B3cio!" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="inline-block bg-brand-primary text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30">
-                    Fale Comigo
-                </a>
-            </div>
+  <header class="header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Alexandre Shiotuki — início">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-name">Alexandre <span>Shiotuki</span></span>
+      </a>
 
-            <!-- Botão do Menu Mobile -->
-            <button id="menu-btn" class="block md:hidden text-slate-600 hover:text-brand-primary focus:outline-none" aria-label="Abrir Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </div>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#projetos">Projetos</a>
+        <a class="nav-link" href="#servicos">Serviços</a>
+      </nav>
 
-        <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 shadow-md">
-            <a href="#sobre" class="block text-slate-600 hover:text-brand-primary font-medium">Sobre</a>
-            <a href="#portfolio" class="block text-slate-600 hover:text-brand-primary font-medium">Portfólio</a>
-            <a href="#servicos" class="block text-slate-600 hover:text-brand-primary font-medium">Serviços</a>
-            <a href="https://wa.me/5514998321498?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20negociar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20para%20meu%20neg%C3%B3cio!" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="block w-full text-center bg-brand-primary text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-all">
-                Fale Comigo
+      <a class="header-cta" href="https://wa.me/5514998321498?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
+        Vamos conversar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação mobile" aria-hidden="true">
+      <a href="#sobre">Sobre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></a>
+      <a href="#projetos">Projetos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></a>
+      <a href="#servicos">Serviços <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></a>
+      <a href="https://wa.me/5514998321498?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Desenvolvimento web &amp; tecnologia</span>
+          <h1 id="hero-title">Ideias bem resolvidas. <span class="accent">Experiências digitais</span> que funcionam.</h1>
+          <p class="hero-description">Desenvolvo sites e aplicações que unem clareza visual, cuidado técnico e uma boa experiência para quem está do outro lado da tela.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/5514998321498?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.7c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .5l-.5.6c-.2.2-.2.3-.1.5.3.6 1.1 1.4 1.8 1.8.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-.7-.2-1.6-.6-2.7-1.5-1.3-1.1-2.2-2.5-2.5-3.2-.3-.7-.1-1.4.2-1.8Z"/></svg>
+              Conversar sobre um projeto
             </a>
+            <a class="button button-secondary" href="#projetos">Explorar projetos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <div class="hero-footnote" aria-label="Informações profissionais">
+            <span><i class="availability-dot" aria-hidden="true"></i> Aberto a novos projetos</span>
+            <span>Ciência da Computação · UNESP</span>
+          </div>
         </div>
-    </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="pt-32 pb-20 px-4 bg-gradient-to-b from-white to-slate-100">
-            <div class="container mx-auto max-w-5xl text-center">
-                <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-brand-primary text-sm font-bold mb-6">
-                    Desenvolvimento Web de Alta Performance
-                </span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-dark mb-6 leading-tight">
-                    Transforme visitantes em <br class="hidden md:block">
-                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500">clientes reais</span>
-                </h1>
-                <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    Tecnologia de ponta, design moderno e estratégia digital para destacar seu negócio da concorrência. Não tenha apenas um site, tenha uma máquina de vendas.
-                </p>
-                
-                <div class="flex flex-col md:flex-row gap-4 justify-center">
-                    <a href="https://wa.me/5514998321498?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20negociar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20para%20meu%20neg%C3%B3cio!" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center bg-brand-accent text-white text-lg font-bold px-8 py-4 rounded-xl hover:bg-emerald-600 transition-all transform hover:-translate-y-1 shadow-xl shadow-emerald-500/20">
-                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        Quero um Orçamento via WhatsApp
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sobre -->
-        <section id="sobre" class="py-20 bg-white">
-            <div class="container mx-auto px-4 max-w-4xl">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
-                    <div class="w-32 h-32 md:w-48 md:h-48 shrink-0 bg-slate-200 rounded-full overflow-hidden border-4 border-white shadow-md">
-                        <img src="./images/photo.png" alt="Foto de Alexandre Shiotuki Desenvolvedor" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-bold text-brand-dark mb-4">Tecnologia Acadêmica Aplicada ao Seu Negócio</h2>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            Olá, sou <strong>Alexandre Shiotuki</strong>. Sou graduando em <strong>Ciência da Computação na UNESP</strong> e pesquisador na área de tecnologia.
-                        </p>
-                        <p class="text-slate-600 mb-6 leading-relaxed">
-                            Minha trajetória envolve liderança em projetos de robótica e desenvolvimento de sistemas web complexos e focados em escala, buscando otimizar e resolver problemas de conversão e experiência digital.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Portfólio (Projetos em Destaque) -->
-        <section id="portfolio" class="py-20 bg-slate-900 text-white">
-            <div class="container mx-auto px-4 max-w-6xl">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Meus Projetos de Autoria Própria</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto">
-                        Conheça os sistemas e plataformas que projetei, desenvolvi e gerenciei de ponta a ponta.
-                    </p>
-                </div>
-
-                <!-- Grid de Projetos -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    
-                    <!-- Projeto 1: CXPro USA -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col h-full hover:scale-[1.01] transition-transform duration-300">
-                        <div class="h-64 overflow-hidden relative bg-slate-950 flex items-center justify-center">
-                            <img src="./images/cxproSite.png" alt="Plataforma CXPro USA" class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-300" loading="lazy">
-                            <span class="absolute top-4 left-4 bg-brand-primary text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                                Plataforma de CRM
-                            </span>
-                        </div>
-                        <div class="p-8 flex flex-col flex-grow justify-between">
-                            <div>
-                                <h3 class="text-2xl font-bold mb-3 flex items-center gap-2">
-                                    CXPro USA <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded">Ativo</span>
-                                </h3>
-                                <p class="text-slate-300 mb-6 text-sm leading-relaxed">
-                                    Uma plataforma robusta de CRM e otimização que idealizei e desenvolvi focado no mercado dos EUA. Implementei o sistema de emails para contato, design responsivo e métricas rígidas de performance e SEO.
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-slate-700 flex items-center justify-between">
-                                <a href="https://cxprous.com" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:text-blue-400 transition-colors inline-flex items-center text-sm">
-                                    Ver projeto ao vivo 
-                                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Projeto 2: Athena -->
-                    <div class="bg-slate-800 rounded-2xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col h-full hover:scale-[1.01] transition-transform duration-300">
-                        <!-- Wrapper para dar destaque à logo com fundo conceitual dark de tecnologia -->
-                        <div class="h-64 overflow-hidden relative bg-gradient-to-br from-slate-950 to-indigo-950 flex items-center justify-center p-8">
-                            <img src="./images/logo-athena.png" alt="Logo da Plataforma Athena" class="h-44 w-auto object-contain drop-shadow-[0_10px_15px_rgba(37,99,235,0.3)]" loading="lazy">
-                            <span class="absolute top-4 left-4 bg-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                                Web Application (React)
-                            </span>
-                        </div>
-                        <div class="p-8 flex flex-col flex-grow justify-between">
-                            <div>
-                                <h3 class="text-2xl font-bold mb-3 flex items-center gap-2">
-                                    Plataforma Athena <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded">Ativo</span>
-                                </h3>
-                                <p class="text-slate-300 mb-6 text-sm leading-relaxed">
-                                    Minha plataforma autoral de aprendizado interativo e laboratório virtual construída em React. Projetada para fornecer fluxos de estudos de alta interatividade, design centrado na experiência do usuário (UX) e transições fluidas.
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-slate-700 flex items-center justify-between">
-                                <a href="https://plataforma-athena-lab-react.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-brand-primary font-bold hover:text-blue-400 transition-colors inline-flex items-center text-sm">
-                                    Ver projeto ao vivo 
-                                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Serviços -->
-        <section id="servicos" class="py-20 bg-slate-50">
-            <div class="container mx-auto px-4">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl font-bold text-brand-dark mb-4">Soluções Sob Medida</h2>
-                </div>
-                
-                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    <article class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 bg-blue-100 text-brand-primary rounded-lg flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-dark mb-3">Site Institucional</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            A sede digital da sua empresa. Transmita autoridade e mostre seus serviços de forma profissional e organizada.
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-8 rounded-xl shadow-lg border-2 border-brand-primary transform md:-translate-y-2 relative">
-                        <span class="absolute top-0 right-0 bg-brand-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">Mais Popular</span>
-                        <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-dark mb-3">Landing Pages</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Páginas focadas em conversão. Ideal para campanhas de anúncios ou para apresentar um produto específico. Direto ao ponto.
-                        </p>
-                    </article>
-
-                    <article class="bg-white p-8 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-                        <div class="w-12 h-12 bg-blue-100 text-brand-primary rounded-lg flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                        </div>
-                        <h3 class="text-xl font-bold text-brand-dark mb-3">Otimização (SEO)</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Sites que funcionam no celular e que são encontrados no Google. Performance técnica para você não perder clientes.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section class="py-20 bg-brand-primary text-white text-center px-4">
-            <h2 class="text-3xl font-bold mb-6">Seu negócio merece mais do que um perfil no Instagram</h2>
-            <p class="text-blue-100 max-w-2xl mx-auto mb-10 text-lg">
-                Agende uma conversa rápida e descubra como podemos melhorar seus resultados online.
-            </p>
-            <a href="https://wa.me/5514998321498?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20negociar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20para%20meu%20neg%C3%B3cio!" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="inline-block bg-white text-brand-primary font-bold px-10 py-4 rounded-full hover:bg-slate-100 transition-colors shadow-xl">
-                Solicitar Orçamento
-            </a>
-        </section>
-    </main>
-
-    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
-        <div class="container mx-auto px-4 text-center text-sm">
-            <p>&copy; 2026 Alexandre Shiotuki. Todos os direitos reservados.</p>
+        <div class="hero-visual" role="img" aria-label="Identidade visual AS de Alexandre Shiotuki">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-core">
+            <div class="visual-topline"><span class="mini-mark">AS</span><span>Personal portfolio</span></div>
+            <div class="visual-monogram" aria-hidden="true">A<span>S</span></div>
+            <div class="visual-bottomline"><strong>Alexandre Shiotuki</strong><span>WEB / 2026</span></div>
+          </div>
+          <div class="float-note note-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 5v4"/><path d="m8 14 2 2 5-5"/></svg> Design com propósito</div>
+          <div class="float-note note-bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg> Código bem cuidado</div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- WhatsApp Flutuante -->
-    <a href="https://wa.me/5514998321498?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20negociar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20para%20meu%20neg%C3%B3cio!"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center justify-center group"
-       aria-label="Falar no WhatsApp">
-        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-       <span class="absolute right-full mr-3 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-           Orçamento Rápido
-       </span>
-    </a>
+    <section class="section about" id="sobre" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-label reveal">
+          <span class="eyebrow">Um pouco sobre mim</span>
+          <h2 class="section-title" id="about-title">Tecnologia com intenção, não só aparência.</h2>
+        </div>
+        <div class="about-content reveal reveal-delay-1">
+          <p class="about-lead">Olá, sou Alexandre Shiotuki — estudante de Ciência da Computação na UNESP e desenvolvedor de soluções digitais.</p>
+          <p>Minha trajetória passa pela pesquisa em tecnologia, liderança em projetos de robótica e desenvolvimento de sistemas web. Gosto de entender o problema antes de pensar na interface: o que precisa ser resolvido, quem vai usar e como tornar essa experiência mais simples.</p>
+          <p>Do planejamento à implementação, busco equilibrar organização, desempenho e atenção aos detalhes. Cada projeto é uma oportunidade de construir algo útil, consistente e fácil de usar.</p>
+          <div class="about-facts">
+            <div class="fact"><span class="fact-number">01</span><div class="fact-copy"><strong>Ciência da Computação</strong><span>UNESP · IBILCE</span></div></div>
+            <div class="fact"><span class="fact-number">02</span><div class="fact-copy"><strong>Desenvolvimento web</strong><span>Sites e aplicações</span></div></div>
+            <div class="fact"><span class="fact-number">03</span><div class="fact-copy"><strong>Pesquisa &amp; tecnologia</strong><span>Robótica e inovação</span></div></div>
+            <div class="fact"><span class="fact-number">04</span><div class="fact-copy"><strong>Visão de produto</strong><span>Usabilidade e organização</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Lógica de interação com o menu mobile -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
+    <section class="section projects" id="projetos" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-heading">
+          <div class="section-heading reveal">
+            <span class="eyebrow">Trabalho em destaque</span>
+            <h2 class="section-title" id="projects-title">Projetos que saíram da ideia.</h2>
+            <p class="section-intro">Alguns trabalhos que representam minha forma de pensar, projetar e desenvolver produtos digitais.</p>
+          </div>
+          <p class="reveal reveal-delay-1">Projetos autorais e experiências construídas com atenção à estrutura, à interface e ao uso real.</p>
+        </div>
 
-            if (menuBtn && mobileMenu) {
-                // Alternar visibilidade do menu
-                menuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-visual" aria-hidden="true">
+              <span class="visual-label">Plataforma de CRM</span>
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span class="browser-address"></span></div>
+                <div class="cx-screen">
+                  <div class="cx-sidebar"><div class="cx-logo"></div><div class="cx-side-line active"></div><div class="cx-side-line"></div><div class="cx-side-line"></div><div class="cx-side-line"></div></div>
+                  <div class="cx-main"><div class="cx-heading"></div><div class="cx-subheading"></div><div class="cx-metrics"><div class="cx-metric"><span></span><b>2.840</b></div><div class="cx-metric"><span></span><b>84.6%</b></div><div class="cx-metric"><span></span><b>1.2k</b></div></div><div class="cx-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-type">Produto digital · CRM</span><span class="project-status">Ativo</span></div>
+              <h3 class="project-title">CXPro USA</h3>
+              <p class="project-description">Plataforma de CRM e otimização idealizada e desenvolvida para o mercado dos Estados Unidos, com foco em responsividade, comunicação por e-mail e desempenho.</p>
+              <div class="project-footer"><span class="project-index">PROJETO / 01</span><a class="text-link" href="https://cxprous.com/" target="_blank" rel="noopener noreferrer">Visitar projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+            </div>
+          </article>
 
-                // Fechar o menu automaticamente ao clicar em qualquer item
-                const links = mobileMenu.querySelectorAll('a');
-                links.forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                    });
-                });
+          <article class="project-card reveal reveal-delay-1">
+            <div class="project-visual athena-visual" aria-hidden="true">
+              <span class="visual-label">Aplicação web · React</span>
+              <div class="browser">
+                <div class="browser-bar"><i></i><i></i><i></i><span class="browser-address"></span></div>
+                <div class="athena-screen">
+                  <div class="athena-sidebar"><div class="athena-symbol"></div><div class="athena-side-dot active"></div><div class="athena-side-dot"></div><div class="athena-side-dot"></div><div class="athena-side-dot"></div></div>
+                  <div class="athena-main"><div class="athena-welcome"><span></span><i></i></div><div class="athena-banner"><div><b></b><span></span></div><div class="athena-orbit"></div></div><div class="athena-cards"><div class="athena-card"><i></i><span></span></div><div class="athena-card"><i></i><span></span></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="project-type">Educação · React</span><span class="project-status">Ativo</span></div>
+              <h3 class="project-title">Plataforma Athena</h3>
+              <p class="project-description">Plataforma autoral de aprendizado interativo e laboratório virtual, construída em React com foco em experiência do usuário e fluxos de estudo.</p>
+              <div class="project-footer"><span class="project-index">PROJETO / 02</span><a class="text-link" href="https://plataforma-athena-lab-react.vercel.app/" target="_blank" rel="noopener noreferrer">Visitar projeto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Como posso contribuir</span>
+          <h2 class="section-title" id="services-title">Soluções pensadas para o seu objetivo.</h2>
+          <p class="section-intro">Uma presença digital bem construída precisa ser clara para as pessoas e sólida por trás da interface.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-number">01 / PRESENÇA DIGITAL</span>
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01M7 13h4M7 16h7"/></svg></div>
+            <h3>Sites institucionais</h3>
+            <p>Apresente sua empresa, seus serviços e seus diferenciais em um site profissional, organizado e adaptado a diferentes telas.</p>
+          </article>
+          <article class="service-card reveal reveal-delay-1">
+            <span class="service-number">02 / CONVERSÃO</span>
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg></div>
+            <h3>Landing pages</h3>
+            <p>Páginas objetivas para apresentar um produto, divulgar uma campanha ou conduzir visitantes a uma ação específica.</p>
+          </article>
+          <article class="service-card reveal reveal-delay-2">
+            <span class="service-number">03 / QUALIDADE TÉCNICA</span>
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg></div>
+            <h3>Otimização &amp; SEO</h3>
+            <p>Melhorias de estrutura, velocidade, acessibilidade e conteúdo para tornar o site mais eficiente e fácil de encontrar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">O próximo passo</span>
+          <h2 id="contact-title">Tem uma ideia? <span>Vamos tirar do papel.</span></h2>
+          <p>Conte um pouco sobre o que você precisa. Podemos conversar sobre o objetivo do projeto e encontrar um caminho para construir a solução certa.</p>
+        </div>
+        <div class="contact-action reveal reveal-delay-1">
+          <a class="button button-primary" href="https://wa.me/5514998321498?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">Iniciar uma conversa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="footer-brand" href="#inicio" aria-label="Voltar ao início">
+          <span class="footer-monogram" aria-hidden="true">A<span>S</span>.</span>
+          <span class="footer-caption"><strong>Alexandre Shiotuki</strong>Desenvolvimento web com intenção.</span>
+        </a>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> Alexandre Shiotuki</span>
+        <a class="back-top" href="#topo">Voltar ao topo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5514998321498?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Conversar com Alexandre pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.8 11.8 0 0 0 5.7 1.5h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.5ZM12.1 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.3c0-5.5 4.5-9.9 10-9.9 2.7 0 5.2 1 7.1 2.9s2.9 4.4 2.9 7.1c0 5.5-4.5 9.9-10 9.9Zm5.5-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.1-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg>
+    <span>Vamos conversar</span>
+  </a>
+
+  <script>
+    (() => {
+      const header = document.querySelector('.header');
+      const menuButton = document.querySelector('.menu-toggle');
+      const mobileNav = document.querySelector('.mobile-nav');
+      const progress = document.querySelector('.scroll-progress');
+      const year = document.querySelector('#current-year');
+      const navLinks = [...document.querySelectorAll('.desktop-nav .nav-link')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      year.textContent = new Date().getFullYear();
+
+      const closeMenu = () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+        mobileNav.classList.remove('is-open');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      };
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        if (isOpen) {
+          closeMenu();
+          return;
+        }
+        menuButton.setAttribute('aria-expanded', 'true');
+        menuButton.setAttribute('aria-label', 'Fechar menu');
+        mobileNav.classList.add('is-open');
+        mobileNav.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('menu-open');
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target) && menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) closeMenu();
+      });
+
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+      const updateScroll = () => {
+        const currentY = window.scrollY;
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (currentY / scrollable) * 100 : 0;
+        progress.style.width = `${percent}%`;
+        header.classList.toggle('is-scrolled', currentY > 12);
+
+        if (menuButton.getAttribute('aria-expanded') !== 'true') {
+          if (currentY < 90 || currentY < lastScrollY - 4) header.classList.remove('is-hidden');
+          else if (currentY > lastScrollY + 7) header.classList.add('is-hidden');
+        }
+        lastScrollY = currentY;
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScroll();
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
             }
-        });
-    </script>
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`));
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(section => sectionObserver.observe(section));
+      } else {
+        document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+      }
+
+      if (reduceMotion) {
+        document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
